@@ -92,6 +92,14 @@ async function handleMcp(request, response) {
 const httpServer = createServer((request, response) => {
   const { pathname } = new URL(request.url ?? '/', 'http://localhost');
 
+  if (request.method === 'GET' && pathname === '/healthz') {
+    response.writeHead(200, {
+      'content-type': 'text/plain; charset=utf-8',
+      'cache-control': 'no-store',
+    }).end('ok');
+    return;
+  }
+
   if (request.method === 'GET' && pathname === '/.well-known/tensorpass-site.txt') {
     if (!SITE_KEY) {
       response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('TensorPass site key is not configured.');
