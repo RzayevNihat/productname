@@ -28,7 +28,7 @@ npm install
 
 Open `.env` and set `TENSORPASS_SITE_KEY` to the public site key shown on [Your sites](https://plan.tensorpass.app/sites). Leave it blank if you only want to inspect the page; the key enables TensorPass site-key features such as free answers and TensorPass sign-in.
 
-The existing key created for `aiconnect-python-demo.example` can be used for local testing: the AI Connect README says site keys also work on `localhost` and `127.0.0.1` at any port. A `.example` domain is a placeholder and will not host a public site. Before deploying to a real domain, create a new key for that exact domain in Your sites and publish its verification line at `/.well-known/tensorpass-site.txt` or as the `_tensorpass` TXT record, as the TensorPass site-key guide explains.
+The key currently shown for `aiconnect-python-demo.example` is tied to a placeholder domain. It can be useful for local testing, but it does not make the demo publicly reachable. Before deploying, create a new key in Your sites for the exact public domain or hosting subdomain you will use, then set it as `TENSORPASS_SITE_KEY` in the host's environment. This server automatically serves the required verification line at `/.well-known/tensorpass-site.txt` when that variable is set. The TensorPass site-key guide also allows the same line as a DNS TXT record named `_tensorpass.<domain>`.
 
 Start the server:
 
@@ -36,7 +36,7 @@ Start the server:
 npm start
 ```
 
-Open [http://localhost:7107](http://localhost:7107). Connect AI Wallet or use one of the sign-in options shown by the chat. The MCP endpoint is served from the same origin at `/api/mcp`.
+Open [http://localhost:7107](http://localhost:7107). Connect AI Wallet or use one of the sign-in options shown by the chat. The MCP endpoint is served from the same origin at `/api/mcp`. On the TensorPass listing page, keep **The SDK** selected: the chat element declares `mcp="/api/mcp"`, which the SDK can announce once the public site and endpoint are reachable. Do not enter `localhost` as a public MCP address.
 
 ## Try these questions
 
