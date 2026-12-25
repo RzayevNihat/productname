@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101a2b" />
+    <title>Product Finder | AI Connect demo</title>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
+      data-site-key="__TENSORPASS_SITE_KEY__"
+      defer
+    ></script>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #101a2b;
+        color: #edf3fb;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(ellipse at 12% 0%, rgba(80, 120, 190, 0.2), transparent 40%),
+          #101a2b;
+      }
+      main {
+        display: grid;
+        gap: 28px;
+        width: min(940px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 64px 0 80px;
+      }
+      .eyebrow {
+        color: #9db8e4;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      h1 {
+        max-width: 720px;
+        margin: 12px 0;
+        font-size: clamp(36px, 7vw, 64px);
+        line-height: 1.02;
+        letter-spacing: -0.045em;
+      }
+      .intro {
+        max-width: 690px;
+        color: #b6c4d8;
+        font-size: 17px;
+        line-height: 1.65;
+      }
+      .features {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .feature {
+        padding: 16px;
+        border: 1px solid rgba(173, 195, 228, 0.16);
+        border-radius: 14px;
+        background: rgba(26, 42, 65, 0.62);
+      }
+      .feature strong { display: block; margin-bottom: 6px; font-size: 14px; }
+      .feature span { color: #aebdd1; font-size: 13px; line-height: 1.5; }
+      .assistant {
+        padding: 20px;
+        border: 1px solid rgba(173, 195, 228, 0.22);
+        border-radius: 20px;
+        background: rgba(18, 31, 49, 0.88);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+      }
+      .assistant h2 { margin: 0 0 8px; font-size: 19px; }
+      .assistant p { margin: 0 0 16px; color: #aebdd1; font-size: 14px; line-height: 1.5; }
+      aiconnect-chat { --aic-inline-height: 560px; }
+      footer { color: #8193ac; font-size: 12px; line-height: 1.6; }
+      @media (max-width: 660px) {
+        main { padding-top: 40px; }
+        .features { grid-template-columns: 1fr; }
+        .assistant { padding: 14px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="eyebrow">A read-only AI Connect demo</div>
+        <h1>Find the right product, faster.</h1>
+        <p class="intro">
+          Ask questions in natural language. The assistant searches the product catalogue through an MCP server
+          and answers using the AI account you connect with TensorPass.
+        </p>
+      </header>
+      <section class="features" aria-label="What the demo does">
+        <div class="feature">
+          <strong>Catalogue search</strong>
+          <span>Find products by name, category or a maximum listed price.</span>
+        </div>
+        <div class="feature">
+          <strong>Inventory context</strong>
+          <span>Check the counts recorded in the sample product CSV.</span>
+        </div>
+        <div class="feature">
+          <strong>Read-only by design</strong>
+          <span>The assistant cannot create orders or change product records.</span>
+        </div>
+      </section>
+      <section class="assistant">
+        <h2>Product assistant</h2>
+        <p>Try: “Show me headphones under 60” or “Which categories are available?”</p>
+        <aiconnect-chat
+          variant="inline"
+          mcp="/api/mcp"
+          heading="Ask about the catalogue"
+          credit
+          system="You are a careful product-catalogue assistant. Use search_products before answering questions about specific products, categories, prices or listed stock. Use get_product_categories for category questions and get_inventory_summary for overall counts. Only recommend products returned by the tools. The source CSV has no currency field: never invent a currency symbol or name; refer to the numeric value as the listed price. The counts are sample catalogue values, not a promise of live availability. Do not invent ingredients, technical specifications, delivery times, discounts or product features that are absent from the returned records. This demo is read-only: never claim to place an order or change inventory. Answer in the visitor's language."
+          suggestions='["Show me headphones under 60", "Which categories are available?", "Find products with a listed count above 40"]'
+          tool-labels='{"search_products":"Searching the catalogue","get_product_categories":"Checking categories","get_inventory_summary":"Summarising the catalogue"}'
+        ></aiconnect-chat>
+      </section>
+      <footer>
+        Demo note: the assistant reads the sample products.csv file. Numeric prices have no currency defined in that dataset.
+        No customer data or write operations are exposed.
+      </footer>
+    </main>
+  </body>
+</html>
