@@ -110,7 +110,7 @@ const httpServer = createServer((request, response) => {
       'content-type': 'text/plain; charset=utf-8',
       'cache-control': 'no-store',
       'x-content-type-options': 'nosniff',
-    }).end('tensorpass-key=' + SITE_KEY + '\\n');
+    }).end('tensorpass-key=' + SITE_KEY + '\n');
     return;
   }
 
